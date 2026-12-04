@@ -241,5 +241,11 @@ wifi.aware.interface=wifi-aware0
 # Zygote
 zygote.critical_window.minute=10
 
+# Radio (CE4 Lite RIL)
+persist.vendor.radio.apm_sim_not_pwdn=1
+persist.vendor.radio.enableadvancedscan=true
+persist.vendor.radio.sib16_support=1
+persist.vendor.radio.virtualcomm=1
+
 # Bluetooth chip (WCN39xx); the HAL assumes pronto when unset
 persist.vendor.qcom.bluetooth.soc=cherokee

@@ -141,9 +141,6 @@ PRODUCT_COPY_FILES += \
 
 # GPS
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/gps/gps.conf:$(TARGET_COPY_OUT_ODM)/etc/gps.conf
-
-PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml
 
 # Graphics
@@ -363,8 +360,12 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/oplus/vintf/device_framework_matrix.xml \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
-DEVICE_MANIFEST_FILE := $(LOCAL_PATH)/vintf/manifest.xml
-ODM_MANIFEST_FILES := $(LOCAL_PATH)/vintf/manifest_odm.xml
+DEVICE_MANIFEST_FILE := \
+    $(LOCAL_PATH)/vintf/manifest.xml \
+    $(LOCAL_PATH)/vintf/network_manifest.xml
+ODM_MANIFEST_FILES := \
+    $(LOCAL_PATH)/vintf/manifest_odm.xml \
+    $(LOCAL_PATH)/vintf/network_manifest_odm.xml
 
 # WiFi
 PRODUCT_PACKAGES += \

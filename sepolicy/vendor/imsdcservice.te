@@ -1,0 +1,22 @@
+# IMS data connection daemon of the CE4 Lite radio and its data channel service
+type vendor_ims_dcservice, domain;
+type vendor_ims_dcservice_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_ims_dcservice)
+net_domain(vendor_ims_dcservice)
+hal_server_domain_bypass(vendor_ims_dcservice, vendor_hal_dcservice_qti)
+get_prop(vendor_ims_dcservice, vendor_ims_prop)
+
+unix_socket_connect(vendor_ims_dcservice, vendor_ims, vendor_ims_service)
+allowxperm vendor_ims_dcservice self:udp_socket ioctl RMNET_IOCTL_EXTENDED;
+
+type vendor_hal_imsdc_service, hal_service_type, protected_service, service_manager_type;
+hal_attribute_service(vendor_hal_dcservice_qti, vendor_hal_imsdc_service)
+binder_call(vendor_hal_dcservice_qti_server, servicemanager)
+binder_call(vendor_hal_dcservice_qti_client, vendor_hal_dcservice_qti_server)
+binder_call(vendor_hal_dcservice_qti_server, vendor_hal_dcservice_qti_client)
+hal_client_domain(vendor_dataservice_app, vendor_hal_dcservice_qti)
+
+userdebug_or_eng(`
+  diag_use(vendor_ims_dcservice)
+')
