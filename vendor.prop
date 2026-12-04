@@ -240,3 +240,6 @@ wifi.aware.interface=wifi-aware0
 
 # Zygote
 zygote.critical_window.minute=10
+
+# Bluetooth chip (WCN39xx); the HAL assumes pronto when unset
+persist.vendor.qcom.bluetooth.soc=cherokee
