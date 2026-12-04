@@ -27,5 +27,3 @@ echo 0-3 > /dev/cpuset/restricted/cpus
 echo 1-2 > /dev/cpuset/audio-app/cpus
 
 # Sched
-echo 95 > /proc/sys/kernel/sched_upmigrate
-echo 85 > /proc/sys/kernel/sched_downmigrate
