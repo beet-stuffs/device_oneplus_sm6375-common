@@ -25,7 +25,6 @@ namespace_imports = [
     'vendor/qcom/opensource/commonsys-intf/display',
     'vendor/qcom/opensource/commonsys/display',
     'vendor/qcom/opensource/dataservices',
-    'vendor/qcom/opensource/display',
 ]
 
 
@@ -41,10 +40,19 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.diaghal@1.0',
         'vendor.qti.hardware.wifidisplaysession@1.0',
         'vendor.qti.imsrtpservice@3.0',
+        'vendor.qti.imsrtpservice@3.1',
+        'vendor.qti.ImsRtpService-V1-ndk',
+        'vendor.qti.hardware.dpmaidlservice-V1-ndk',
+        'vendor.qti.hardware.dpmservice@1.0',
     ): lib_fixup_vendor_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'odm/etc/gps.conf': blob_fixup()
+        .binary_regex_replace(b'com.oplus.locationproxy', b'com.google.android.carrierlocation')
+        .binary_regex_replace(b'DEBUG_LEVEL = 3', b'DEBUG_LEVEL = 2'),
+    'odm/etc/izat.conf': blob_fixup()
+        .regex_replace(r'(PROCESS_NAME=lowi-server\nPROCESS_ARGUMENT=\nPROCESS_STATE=)DISABLED', r'\1ENABLED'),
     ('odm/lib64/mediadrm/libwvdrmengine.so', 'odm/lib64/libwvhidl.so'): blob_fixup()
         .add_needed('libcrypto_shim.so'),
     'product/app/PowerOffAlarm/PowerOffAlarm.apk': blob_fixup()
@@ -55,16 +63,34 @@ blob_fixups: blob_fixups_user_type = {
         .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
-    ('vendor/etc/media_blair/video_system_specs.json', 'vendor/etc/media_holi/video_system_specs.json'): blob_fixup()
+    # ro.board.platform stays "holi", but SoC 507 needs the blair codec variant
+    'vendor/bin/init.qti.media.sh': blob_fixup()
+        .regex_replace(r'"blair"\)', '"blair"|"holi")'),
+    ('vendor/etc/media_codecs_blair.xml', 'vendor/etc/media_codecs_holi.xml'): blob_fixup()
+        .regex_replace(r'( *)<Include href="media_codecs_google_audio.xml" />',
+                       r'\1<Include href="media_codecs_c2_dolby_audio.xml" />\n\1<Include href="media_codecs_google_audio.xml" />'),
+    'vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy': blob_fixup()
+        .add_line_if_missing('getppid: 1')
+        .add_line_if_missing('uname: 1'),
+    'vendor/lib64/libqcodec2_core.so': blob_fixup()
+        .add_needed('libcodec2_shim.so'),
+    ('vendor/etc/media_blair/video_system_specs.json'): blob_fixup()
         .regex_replace('"max_retry_alloc_output_timeout": 10000,', '"max_retry_alloc_output_timeout": 0,'),
     'vendor/etc/msm_irqbalance.conf': blob_fixup()
         .regex_replace('IGNORED_IRQ=19,21,38$', 'IGNORED_IRQ=19,21,38,209,218'),
     (
+        'vendor/lib/libdpps.so',
+        'vendor/lib/libsnapdragoncolor-manager.so',
         'vendor/lib64/libdpps.so',
         'vendor/lib64/libsnapdragoncolor-manager.so',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
-    'vendor/etc/qcril_database/upgrade/config/*.sql': blob_fixup()
+    ('vendor/lib64/libcne.so', 'vendor/lib64/libqms_client.so', 'vendor/lib64/vendor.libdpmframework.so'): blob_fixup()
+        .add_needed('libbinder_shim.so'),
+    (
+        'vendor/etc/qcril_database/upgrade/config/0010.0_config.sql',
+        'vendor/etc/qcril_database/upgrade/config/0011.0_config.sql',
+    ): blob_fixup()
         .regex_replace('def_val="1" WHERE property="persist.vendor.radio.poweron_opt"', 'def_val="0" WHERE property="persist.vendor.radio.poweron_opt"'),
 }  # fmt: skip
 
