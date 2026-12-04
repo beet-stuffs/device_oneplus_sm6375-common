@@ -1,0 +1,73 @@
+# nicmd replaces netmgrd for the CE4 Lite radio. Rules follow the sm8650
+# vendor policy and CE4 Lite's own policy; rmnet_shs's daemon is not shipped.
+type vendor_nicmd, domain;
+type vendor_nicmd_exec, exec_type, vendor_file_type, file_type;
+type vendor_nicmd_socket, file_type;
+type vendor_nicm_data_file, file_type, data_file_type;
+
+init_daemon_domain(vendor_nicmd)
+net_domain(vendor_nicmd)
+wakelock_use(vendor_nicmd)
+hwbinder_use(vendor_nicmd)
+hal_client_domain(vendor_nicmd, vendor_hal_perf)
+
+get_prop(vendor_nicmd, hwservicemanager_prop)
+get_prop(vendor_nicmd, boot_status_prop)
+set_prop(vendor_nicmd, vendor_data_shsusr_prop)
+set_prop(vendor_nicmd, vendor_data_qmipriod_prop)
+
+allow vendor_nicmd self:capability { net_admin net_raw setgid setpcap setuid kill };
+allow vendor_nicmd self:netlink_xfrm_socket { create_socket_perms_no_ioctl nlmsg_write nlmsg_read };
+allow vendor_nicmd self:{ netlink_generic_socket netlink_socket qipcrtr_socket } create_socket_perms_no_ioctl;
+allow vendor_nicmd self:netlink_route_socket nlmsg_write;
+allow vendor_nicmd self:socket create_socket_perms;
+allow vendor_nicmd self:tipc_socket { listen accept create_socket_perms_no_ioctl };
+allowxperm vendor_nicmd self:socket ioctl msm_sock_ipc_ioctls;
+allowxperm vendor_nicmd self:udp_socket ioctl priv_sock_ioctls;
+allowxperm vendor_nicmd self:udp_socket ioctl rmnet_sock_ioctls;
+
+allow vendor_nicmd vendor_nicmd_socket:dir w_dir_perms;
+allow vendor_nicmd vendor_nicmd_socket:sock_file create_file_perms;
+allow vendor_nicmd vendor_nicm_data_file:dir rw_dir_perms;
+allow vendor_nicmd vendor_nicm_data_file:file create_file_perms;
+unix_socket_connect(vendor_nicmd, vendor_nicmd, vendor_qmipriod)
+
+allow vendor_nicmd sysfs_net:dir r_dir_perms;
+allow vendor_nicmd sysfs_net:file rw_file_perms;
+allow vendor_nicmd vendor_sysfs_data:file r_file_perms;
+allow vendor_nicmd proc_net:file rw_file_perms;
+dontaudit vendor_nicmd kernel:system module_request;
+
+binder_call(vendor_nicmd, netd)
+binder_call(vendor_nicmd, servicemanager)
+binder_call(vendor_nicmd, system_server)
+allow vendor_nicmd system_net_netd_service:service_manager find;
+allow vendor_nicmd connectivity_native_service:service_manager find;
+allow vendor_nicmd system_net_netd_hwservice:hwservice_manager find;
+
+# iptables and tc through netutils_wrapper
+domain_auto_trans(vendor_nicmd, netutils_wrapper_exec, netutils_wrapper)
+allow netutils_wrapper vendor_nicmd:fd use;
+allow netutils_wrapper vendor_nicmd:fifo_file { read write getattr };
+allow netutils_wrapper vendor_nicmd:{ netlink_route_socket netlink_generic_socket netlink_xfrm_socket unix_stream_socket udp_socket } { read write };
+allow vendor_nicmd netutils_wrapper:process sigkill;
+
+userdebug_or_eng(`
+  r_dir_file(vendor_nicmd, vendor_sysfs_diag)
+')
+
+# Clients of the nicmd sockets
+define(`oscar_nicmd_client', `
+allow $1 vendor_nicmd_socket:dir r_dir_perms;
+allow $1 vendor_nicmd_socket:sock_file { read getattr write };
+unix_socket_connect($1, vendor_nicmd, vendor_nicmd)
+')
+oscar_nicmd_client(vendor_cnd)
+oscar_nicmd_client(vendor_qmipriod)
+allow vendor_qmipriod vendor_nicmd_socket:dir w_dir_perms;
+allow vendor_qmipriod vendor_nicmd_socket:sock_file create_file_perms;
+
+# nicmd hands sockets to these
+allow { system_server vendor_qtidataservices_app vendor_cnd } vendor_nicmd:fd use;
+allow { system_server vendor_qtidataservices_app } vendor_nicmd:udp_socket { getattr getopt read write };
+allow vendor_cnd vendor_nicmd:udp_socket { read write };

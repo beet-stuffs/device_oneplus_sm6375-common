@@ -1,0 +1,57 @@
+# AIDL radio services of the CE4 Lite RIL that sepolicy_vndr legacy-um does not declare for holi.
+# Clients and servers follow the CE4 Lite vendor policy.
+
+type vendor_hal_dataconnection_service, hal_service_type, protected_service, service_manager_type;
+add_service(rild, vendor_hal_dataconnection_service)
+allow { system_server radio vendor_qtidataservices_app } vendor_hal_dataconnection_service:service_manager find;
+binder_call(system_server, rild)
+binder_call(rild, system_server)
+binder_call(radio, rild)
+binder_call(rild, radio)
+binder_call(vendor_qtidataservices_app, rild)
+binder_call(rild, vendor_qtidataservices_app)
+
+type vendor_hal_dataconnection_aidl_service, hal_service_type, protected_service, service_manager_type;
+add_service(rild, vendor_hal_dataconnection_aidl_service)
+allow { system_server radio vendor_qtidataservices_app } vendor_hal_dataconnection_aidl_service:service_manager find;
+binder_call(system_server, rild)
+binder_call(rild, system_server)
+binder_call(radio, rild)
+binder_call(rild, radio)
+binder_call(vendor_qtidataservices_app, rild)
+binder_call(rild, vendor_qtidataservices_app)
+
+type vendor_hal_iwlan_service, hal_service_type, protected_service, service_manager_type;
+add_service(rild, vendor_hal_iwlan_service)
+allow { vendor_qtidataservices_app radio } vendor_hal_iwlan_service:service_manager find;
+binder_call(vendor_qtidataservices_app, rild)
+binder_call(rild, vendor_qtidataservices_app)
+binder_call(radio, rild)
+binder_call(rild, radio)
+
+type vendor_hal_imsrtp_service, hal_service_type, protected_service, service_manager_type;
+binder_use(vendor_hal_imsrtp)
+add_service(vendor_hal_imsrtp, vendor_hal_imsrtp_service)
+allow { vendor_qtelephony radio } vendor_hal_imsrtp_service:service_manager find;
+binder_call(vendor_qtelephony, vendor_hal_imsrtp)
+binder_call(vendor_hal_imsrtp, vendor_qtelephony)
+binder_call(radio, vendor_hal_imsrtp)
+binder_call(vendor_hal_imsrtp, radio)
+
+type vendor_hal_mwqemadapter_aidlservice, hal_service_type, protected_service, service_manager_type;
+binder_use(vendor_cnd)
+add_service(vendor_cnd, vendor_hal_mwqemadapter_aidlservice)
+allow { vendor_dataservice_app radio } vendor_hal_mwqemadapter_aidlservice:service_manager find;
+binder_call(vendor_dataservice_app, vendor_cnd)
+binder_call(vendor_cnd, vendor_dataservice_app)
+binder_call(radio, vendor_cnd)
+binder_call(vendor_cnd, radio)
+
+type vendor_hal_embmsslaidl_service, hal_service_type, protected_service, service_manager_type;
+binder_use(vendor_hal_embmssl_qti)
+add_service(vendor_hal_embmssl_qti, vendor_hal_embmsslaidl_service)
+allow { vendor_embmssl_app radio } vendor_hal_embmsslaidl_service:service_manager find;
+binder_call(vendor_embmssl_app, vendor_hal_embmssl_qti)
+binder_call(vendor_hal_embmssl_qti, vendor_embmssl_app)
+binder_call(radio, vendor_hal_embmssl_qti)
+binder_call(vendor_hal_embmssl_qti, radio)

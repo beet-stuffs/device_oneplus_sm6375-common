@@ -1,2 +1,14 @@
 # Init
 /vendor/bin/init.blair.post_boot.sh          u:object_r:vendor_qti_init_shell_exec:s0
+
+# CE4 Lite RIL
+/odm/bin/init\.subsys\.sh    u:object_r:vendor_qti_init_shell_exec:s0
+
+# CE4 Lite GNSS (AIDL)
+/vendor/bin/hw/android\.hardware\.gnss-aidl-service-qti    u:object_r:vendor_hal_gnss_qti_exec:s0
+
+# CE4 Lite radio data daemons
+/vendor/bin/nicmd                       u:object_r:vendor_nicmd_exec:s0
+/vendor/bin/ims-dataservice-daemon      u:object_r:vendor_ims_dcservice_exec:s0
+/dev/socket/nicmd(/.*)?                 u:object_r:vendor_nicmd_socket:s0
+/data/vendor/nicmd(/.*)?                u:object_r:vendor_nicm_data_file:s0
