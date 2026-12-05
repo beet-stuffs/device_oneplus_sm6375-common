@@ -7,15 +7,16 @@ vendor/etc/acdbdata/nn_ns_models/fai__2.2.0_0.1__3.0.0_0.0__eai_1.00.pmd
 vendor/etc/acdbdata/nn_vad_models/fai_3.0.0_0.0_eai_1.00.pmd
 vendor/etc/acdbdata/adsp_avs_config.acdb;SYMLINK=odm/etc/acdbdata/adsp_avs_config.acdb
 
+# ADSP - from CPH2621_16.0.5.1301(EX01)
+vendor/bin/adsprpcd|8ad54bf90974852751f00cc31e49b09ee045182a
+vendor/lib/libadsprpc.so|0da2d02ed9077716ff2c80ff1ecf41b0a783ec5e
+vendor/lib64/libadsp_default_listener.so|519be9cb9f8aa13c3bba2a78dff7786cfbe337f0
+vendor/lib64/libadsprpc.so|fb5649affd7b92a7a4e916e7618b3d462c63de1b
+
 # ADSP
-vendor/bin/adsprpcd
-vendor/bin/dspservice
 vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc
 vendor/etc/init/vendor.qti.hardware.dsp@1.0-service.rc
 vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy
-vendor/lib/vendor.qti.hardware.dsp@1.0.so
-vendor/lib64/libadsp_default_listener.so
-vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 
 # ADSP modules
 vendor/lib/rfsa/adsp/bm2n06.bin
@@ -54,13 +55,11 @@ vendor/lib/libacdbloader.so
 vendor/lib/libacdbrtac.so
 vendor/lib/libadiertac.so
 vendor/lib/libadm.so
-vendor/lib/libadsprpc.so
 vendor/lib/libaudcal.so
 vendor/lib/libaudio_log_utils.so
 vendor/lib/libaudioparsers.so
 vendor/lib/libhdmipassthru.so
 vendor/lib/libqtigef.so
-vendor/lib64/libadsprpc.so
 
 # Bluetooth - from CPH2621_16.0.5.1301(EX01)
 vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti|cc522b4a423d531db674905d93e16aa17e0acb54
@@ -99,17 +98,17 @@ vendor/lib64/vendor.qti.hardware.fm@1.0.so|c0c92d3c13cea18d740675b8101325a930120
 odm/lib/libc++_shared.so
 odm/lib64/libc++_shared.so
 
-# CDSP
-vendor/bin/cdsprpcd
-vendor/etc/init/vendor.qti.cdsprpc-service.rc
-vendor/lib/libcdsp_default_listener.so
-vendor/lib/libcdsprpc.so
-vendor/lib/libmdsprpc.so
-vendor/lib/libsdsprpc.so
-vendor/lib64/libcdsp_default_listener.so
-vendor/lib64/libcdsprpc.so
-vendor/lib64/libmdsprpc.so
-vendor/lib64/libsdsprpc.so
+# CDSP - from CPH2621_16.0.5.1301(EX01)
+vendor/bin/cdsprpcd|5af3fd611f937da04ec33f0e575668e7f39ac7cc
+vendor/etc/init/vendor.qti.cdsprpc-service.rc|36772b70216796e8ef19376d9c6a81ee9ffff549
+vendor/lib/libcdsp_default_listener.so|9c04a584883e4a137ea25ce69723af266202ad27
+vendor/lib/libcdsprpc.so|7e91267a54678498ac1ed8ddc3ece9e788aee103
+vendor/lib/libmdsprpc.so|25f86d257c93623b35aefbe493736414a85ca8ed
+vendor/lib/libsdsprpc.so|e1227ac1ff0188ed439559c208622d78db8b9a82
+vendor/lib64/libcdsp_default_listener.so|58730d6c55928ffac3cd3f1cb5c61b01f425bdf1
+vendor/lib64/libcdsprpc.so|d173cbbcf8880ce557f54ad71d8cd3c9e21d463a
+vendor/lib64/libmdsprpc.so|7c9526b11812a27cdb8f9a9036e49bb76235aeba
+vendor/lib64/libsdsprpc.so|3658fa1884bfdf117683344a1c91bd1903f9a782
 
 # Charger
 vendor/bin/init.qti.chg_policy.sh
@@ -202,6 +201,17 @@ vendor/lib64/libqisl.so
 vendor/lib64/librpmb.so
 vendor/lib64/libssd.so
 vendor/lib64/vendor.qti.hardware.qseecom@1.0.so
+
+# DSP - from CPH2621_16.0.5.1301(EX01)
+vendor/bin/dspservice|23cdaf0030e8a68a4316cc1d54a07b5aadd3918d
+vendor/lib/vendor.qti.hardware.dsp@1.0.so|b626de26f61cf58966f9ac29024e9f8b34578072
+vendor/lib64/vendor.qti.hardware.dsp@1.0.so|cc034ba11b41622f5796d0f271e24b55b4204b94
+
+# FastCV - from CPH2621_16.0.5.1301(EX01)
+vendor/lib/libfastcvdsp_stub.so|4b862d3fedab96203e562a622561155867eea6ce
+vendor/lib/libfastcvopt.so|92cf1adcb21f10732f483f4a08cb2da50e061dbd
+vendor/lib64/libfastcvdsp_stub.so|f74cbb050faf311d11e68b9693ecdeec662e4952
+vendor/lib64/libfastcvopt.so|3c3d962ecd21ff8b8d6cd1f5a6c212de73f32eaf
 
 # Gatekeeper
 vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
@@ -358,13 +368,16 @@ vendor/lib64/vendor.qti.hardware.alarm@1.0.so
 # QMI
 system/etc/sysconfig/qti_whitelist.xml
 
+# Sensors - from CPH2621_16.0.5.1301(EX01)
+vendor/bin/sscrpcd|7262f1b20d38c882e27735c496c457acfb1a69b9
+vendor/lib64/libsns_fastRPC_util.so|23cf159f206ccfde5a8ba2e402ee44f5becfb882
+
 # Sensors
 odm/bin/oplus_sensor_fb
 odm/lib64/liboplus_service.so
 vendor/bin/hw/vendor.qti.hardware.sensorscalibrate@1.0-service
 vendor/bin/init.qcom.sensors.sh
 vendor/bin/sensors.qti
-vendor/bin/sscrpcd
 vendor/etc/init/init.vendor.sensors.rc
 vendor/etc/init/vendor.qti.hardware.sensorscalibrate@1.0-service.rc
 vendor/etc/init/vendor.sensors.qti.rc
@@ -433,7 +446,6 @@ vendor/lib64/hw/vendor.qti.hardware.sensorscalibrate@1.0-impl.so
 vendor/lib64/libsensorcal.so
 vendor/lib64/libsensorslog.so
 vendor/lib64/libsns_device_mode_stub.so
-vendor/lib64/libsns_fastRPC_util.so
 vendor/lib64/libsns_low_lat_stream_stub.so
 vendor/lib64/libsnsapi.so
 vendor/lib64/libsnsdiaglog.so
@@ -443,16 +455,12 @@ vendor/lib64/sensors.ssc.so
 vendor/lib64/vendor.qti.hardware.sensorscalibrate@1.0.so
 
 # Snapdragon Computer Vision Engine
-vendor/lib/libfastcvdsp_stub.so
-vendor/lib/libfastcvopt.so
 vendor/lib/libscveCommon.so
 vendor/lib/libscveCommon_stub.so
 vendor/lib/libscveObjectSegmentation.so
 vendor/lib/libscveObjectSegmentation_stub.so
 vendor/lib/libscveObjectTracker.so
 vendor/lib/libscveObjectTracker_stub.so
-vendor/lib64/libfastcvdsp_stub.so
-vendor/lib64/libfastcvopt.so
 vendor/lib64/libscveCommon.so
 vendor/lib64/libscveCommon_stub.so
 vendor/lib64/libscveObjectSegmentation.so
@@ -466,12 +474,14 @@ vendor/etc/init/vendor.qti.hardware.soter@1.0-service.rc
 vendor/lib64/hw/vendor.qti.hardware.soter@1.0-impl.so
 vendor/lib64/vendor.qti.hardware.soter@1.0.so
 
+# Thermal engine - from CPH2621_16.0.5.1301(EX01)
+vendor/etc/thermal-engine.conf|c6c9312b7c7b52926cf7d0fc9bff933d90967100
+vendor/lib/libthermalclient.so|46c31411f61e72e563162ab6e865f1f00fb3c37d
+vendor/lib64/libthermalclient.so|eb1f6a3ef32c98777a7c31e3857d3e07e4daceb1
+
 # Thermal engine
 vendor/bin/thermal-engine
 vendor/etc/init/init_thermal-engine.rc
-vendor/etc/thermal-engine.conf
-vendor/lib/libthermalclient.so
-vendor/lib64/libthermalclient.so
 
 # Touchscreen firmware
 odm/firmware/tp/20121/FW_NF_ILI7807S_TIANMA.img

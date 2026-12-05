@@ -12,3 +12,6 @@
 /vendor/bin/ims-dataservice-daemon      u:object_r:vendor_ims_dcservice_exec:s0
 /dev/socket/nicmd(/.*)?                 u:object_r:vendor_nicmd_socket:s0
 /data/vendor/nicmd(/.*)?                u:object_r:vendor_nicm_data_file:s0
+
+# CE4 Lite fastrpc: libadsprpc, which apps may load, needs libvmmem
+/vendor/lib(64)?/libvmmem\.so           u:object_r:same_process_hal_file:s0
