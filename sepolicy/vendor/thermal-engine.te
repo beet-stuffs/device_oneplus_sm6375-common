@@ -1,0 +1,2 @@
+# thermal-engine-v2 reads thermal events over netlink
+allow vendor_thermal-engine self:{ netlink_generic_socket netlink_kobject_uevent_socket } create_socket_perms_no_ioctl;
