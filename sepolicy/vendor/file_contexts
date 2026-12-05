@@ -18,3 +18,6 @@
 
 # CE4 Lite thermal engine
 /vendor/bin/thermal-engine-v2          u:object_r:vendor_thermal-engine_exec:s0
+
+# DMA-BUF system heap, named by the CE4 Lite blobs
+/dev/dma_heap/qcom,system           u:object_r:vendor_dmabuf_system_heap_device:s0

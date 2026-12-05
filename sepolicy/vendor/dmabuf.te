@@ -1,0 +1,20 @@
+# Qualcomm DMA-BUF system heap, for the CE4 Lite Adreno, codec and FastRPC
+# libraries. Name and rules follow the sm8650 vendor policy; the legacy-um
+# policy used on holi has no type for it.
+#
+# The gralloc allocator and composer are left out on purpose: they stay on ION.
+type vendor_dmabuf_system_heap_device, dmabuf_heap_device_type, dev_type, mlstrustedobject;
+
+allow {
+    mediacodec
+    hal_camera_default
+    hal_sensors_default
+    vendor_sensors
+    vendor_adsprpcd
+    vendor_audioadsprpcd
+    vendor_cdsprpcd
+} vendor_dmabuf_system_heap_device:chr_file r_file_perms;
+
+# Vendor apps only. AOSP bars coredomain, which includes normal apps, from
+# vendor heaps.
+allow { appdomain -isolated_app_all -coredomain } vendor_dmabuf_system_heap_device:chr_file r_file_perms;
