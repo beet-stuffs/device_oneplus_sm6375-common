@@ -124,6 +124,7 @@ vendor.display.vds_allow_hwc=1
 vendor.gralloc.disable_ubwc=0
 vendor.gralloc.secure_preview_buffer_format=420_sp
 vendor.gralloc.secure_preview_only=1
+vendor.gralloc.use_dma_buf_heaps=1
 
 # DRM
 drm.service.enabled=true
