@@ -391,8 +391,8 @@ PRODUCT_PACKAGES += \
     firmware_wlan_mac.bin_symlink \
     firmware_WCNSS_qcom_cfg.ini_symlink
 
-# Inherit from the dolby makefile.
-$(call inherit-product-if-exists, vendor/oneplus/dolby/oplusdolby.mk)
+# Dolby
+$(call inherit-product, hardware/dolby/dolby.mk)
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/sm6375-common/sm6375-common-vendor.mk)

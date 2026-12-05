@@ -68,7 +68,7 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'"blair"\)', '"blair"|"holi")'),
     ('vendor/etc/media_codecs_blair.xml', 'vendor/etc/media_codecs_holi.xml'): blob_fixup()
         .regex_replace(r'( *)<Include href="media_codecs_google_audio.xml" />',
-                       r'\1<Include href="media_codecs_c2_dolby_audio.xml" />\n\1<Include href="media_codecs_google_audio.xml" />'),
+                       r'\1<Include href="media_codecs_dolby_audio.xml" />\n\1<Include href="media_codecs_google_audio.xml" />'),
     'vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy': blob_fixup()
         .add_line_if_missing('getppid: 1')
         .add_line_if_missing('uname: 1'),
