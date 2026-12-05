@@ -1,0 +1,2 @@
+# CPH2621's peripheral manager starts subsystems through /dev/remoteproc*
+allow vendor_per_mgr vendor_ssr_device:chr_file rw_file_perms;
