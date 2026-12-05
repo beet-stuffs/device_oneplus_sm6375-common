@@ -15,3 +15,6 @@
 
 # CE4 Lite fastrpc: libadsprpc, which apps may load, needs libvmmem
 /vendor/lib(64)?/libvmmem\.so           u:object_r:same_process_hal_file:s0
+
+# CE4 Lite thermal engine
+/vendor/bin/thermal-engine-v2          u:object_r:vendor_thermal-engine_exec:s0
