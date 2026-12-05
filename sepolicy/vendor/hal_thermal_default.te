@@ -1,0 +1,2 @@
+# The thermal HAL listens for 6.1 thermal events over generic netlink
+allow hal_thermal_default self:netlink_generic_socket create_socket_perms_no_ioctl;
