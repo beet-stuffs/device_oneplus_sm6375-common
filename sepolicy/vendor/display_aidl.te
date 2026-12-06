@@ -1,0 +1,11 @@
+# AIDL services the sm8650 display composer registers next to IComposer
+type vendor_hal_display_config_aidl_service, hal_service_type, service_manager_type;
+type vendor_hal_display_color_aidl_service, hal_service_type, service_manager_type;
+type vendor_hal_display_postproc_aidl_service, hal_service_type, service_manager_type;
+
+hal_attribute_service(hal_graphics_composer, vendor_hal_display_config_aidl_service)
+hal_attribute_service(hal_graphics_composer, vendor_hal_display_color_aidl_service)
+hal_attribute_service(hal_graphics_composer, vendor_hal_display_postproc_aidl_service)
+
+# LiveDisplay talks to the composer through IDisplayConfig
+hal_client_domain(hal_lineage_livedisplay_qti, hal_graphics_composer)
