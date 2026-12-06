@@ -268,10 +268,12 @@ vendor/lib/vendor.qti.hardware.dsp@1.0.so|b626de26f61cf58966f9ac29024e9f8b345780
 vendor/lib64/vendor.qti.hardware.dsp@1.0.so|cc034ba11b41622f5796d0f271e24b55b4204b94
 
 # FastCV - from CPH2621_16.0.5.1301(EX01)
-vendor/lib/libfastcvdsp_stub.so|4b862d3fedab96203e562a622561155867eea6ce
 vendor/lib/libfastcvopt.so|92cf1adcb21f10732f483f4a08cb2da50e061dbd
-vendor/lib64/libfastcvdsp_stub.so|f74cbb050faf311d11e68b9693ecdeec662e4952
 vendor/lib64/libfastcvopt.so|3c3d962ecd21ff8b8d6cd1f5a6c212de73f32eaf
+
+# FastCV stub - must match the CPH2381 libfastcvdsp_skel in rfsa/adsp (the CPH2621 stub fails with 0x80000414 on method 8)
+vendor/lib/libfastcvdsp_stub.so
+vendor/lib64/libfastcvdsp_stub.so
 
 # Gatekeeper
 vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
