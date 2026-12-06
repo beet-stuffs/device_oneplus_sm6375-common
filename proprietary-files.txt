@@ -262,7 +262,6 @@ vendor/lib64/vendor.qti.qspmhal-V1-ndk.so|f7e3d0ff8cf0a36eadcd4ec315a495592f154b
 
 # Graphics (C2D)
 vendor/lib/libC2D2.so
-vendor/lib/libc2d30_bltlib.so
 vendor/lib64/libC2D2.so
 vendor/lib64/libc2d30_bltlib.so
 
