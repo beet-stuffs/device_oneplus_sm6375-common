@@ -28,3 +28,4 @@
 
 # 6.1 remoteproc character devices, used by the peripheral manager
 /dev/remoteproc.*                      u:object_r:vendor_ssr_device:s0
+/(vendor|system/vendor)/lib(64)?/vendor\.qti\.qspmhal-V1-ndk\.so   u:object_r:same_process_hal_file:s0
