@@ -797,7 +797,7 @@ vendor/lib64/com.qualcomm.qti.dpm.api@1.0.so;MODULE_SUFFIX=_vendor|26b0ede6d0194
 vendor/lib64/libdpmqmihal.so|52e6faf529689d69cd9633df2a13a4810033e36a
 vendor/lib64/vendor.libdpmctmgr.so|e75141019ebabf3792cc96661cf9700a3d42770d
 vendor/lib64/vendor.libdpmfdmgr.so|b34e8ed4843e5b2815e86225e481f98e5b3238f5
-vendor/lib64/vendor.libdpmframework.so|9dad9f73ef594895cee70342b6f710d2c150d082|c99198aa11bea3cf9e989fb089aaf0f35926e2b6
+vendor/lib64/vendor.libdpmframework.so|9dad9f73ef594895cee70342b6f710d2c150d082|5833bea5b235f8a8088084c9d427bd752f3fa5ae
 vendor/lib64/vendor.libdpmtcm.so|4859990632c6dc0ca888df0f80c4f34daeef2c75
 vendor/lib64/vendor.qti.hardware.dpmaidlservice-V1-ndk.so;MODULE_SUFFIX=_vendor|d3d0d01cf3633c8e5d011de3d11d07dfe32213c4
 vendor/lib64/vendor.qti.hardware.dpmservice@1.0.so;MODULE_SUFFIX=_vendor|bac573738179d36726504a1c84938db3ce99ea93
@@ -1108,7 +1108,7 @@ vendor/bin/hw/android.hardware.gnss-aidl-service-qti|6600d8b4c7b8c6812adad654463
 vendor/bin/loc_launcher|eb6dd85fabf24f9d73c14f6f55ba1268400cde70
 vendor/bin/lowi-server|85e76c9a46c46dbb018f0bdac35530c5ebd2acbf
 vendor/bin/mlid|5d787fb2a4edc6392b37e1b634bdb2ebeb507571
-vendor/bin/xtra-daemon|328ae0dcd8c8bdcc2ca20720160e9cd4576ca5b0
+vendor/bin/xtra-daemon|328ae0dcd8c8bdcc2ca20720160e9cd4576ca5b0|24b29a26f02f794820c4e7ba27d68bbc09a3d677
 vendor/bin/xtwifi-client|eb4e0d19a0312f79ef7f218702a96fcd36af6adf
 vendor/etc/apdr.conf|09909ef547ca1f0fe59608850cf1481714c56433
 vendor/etc/batching.conf|2cf9066e8477cf71add51969508eaa9bf0815108

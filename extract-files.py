@@ -90,12 +90,15 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     (
+        'vendor/bin/xtra-daemon',
         'vendor/lib64/libcne.so',
         'vendor/lib64/libqcc_sdk.so',
         'vendor/lib64/libqms_client.so',
-        'vendor/lib64/vendor.libdpmframework.so',
     ): blob_fixup()
         .add_needed('libbinder_shim.so'),
+    'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
+        .add_needed('libbinder_shim.so')
+        .add_needed('libhidlbase_shim.so'),
     (
         'vendor/etc/qcril_database/upgrade/config/0010.0_config.sql',
         'vendor/etc/qcril_database/upgrade/config/0011.0_config.sql',
