@@ -55,6 +55,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'(PROCESS_NAME=lowi-server\nPROCESS_ARGUMENT=\nPROCESS_STATE=)DISABLED', r'\1ENABLED'),
     'odm/etc/init/init.network.rc': blob_fixup()
         .binary_regex_replace(rb'/\* Huo\.Chen[^\n]*\*/\r?\n', b''),
+    'vendor/etc/init/vendor.qti.diag.rc': blob_fixup()
+        .binary_regex_replace(rb'ifdef OPLUS_FEATURE_DEVICE_LOG\r?\n', b''),
     ('odm/lib64/mediadrm/libwvdrmengine.so', 'odm/lib64/libwvhidl.so'): blob_fixup()
         .add_needed('libcrypto_shim.so'),
     'product/app/PowerOffAlarm/PowerOffAlarm.apk': blob_fixup()

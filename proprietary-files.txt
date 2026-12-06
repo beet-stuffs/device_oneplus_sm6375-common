@@ -1247,7 +1247,7 @@ vendor/lib/libqdpr.so|4c4f65b2dea9cc34bd9f855b587da95a95efea70
 # Diag - from CPH2621_16.0.5.1301(EX01)
 system_ext/lib64/vendor.qti.diaghal@1.0.so|268c51cf10daad798eb7ee3dbfbc01a339473419
 vendor/bin/diag-router|7493b5cc7276c355e488d14ff02b28601a1295da
-vendor/etc/init/vendor.qti.diag.rc|7b2aa421c6c7d3bb3be76e3a2dfca1d6505a90a0
+vendor/etc/init/vendor.qti.diag.rc|7b2aa421c6c7d3bb3be76e3a2dfca1d6505a90a0|8662b3596ac17b4d379b0a626eb479614a0b5825
 vendor/lib/vendor.qti.diaghal@1.0.so;MODULE_SUFFIX=_vendor|e0c1363d7293afc5c64e3c61c5174c57cb53d986
 vendor/lib64/vendor.qti.diaghal@1.0.so;MODULE_SUFFIX=_vendor|3484a045d4e0b8cc4c207321f80aa6435beca285
 
