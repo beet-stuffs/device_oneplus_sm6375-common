@@ -1274,7 +1274,7 @@ vendor/etc/init/init.qti.qcv.rc
 
 # QCC - from CPH2621_16.0.5.1301(EX01)
 vendor/lib64/vendor.qti.hardware.qccsyshal@1.0.so|e9c1946b571a1731bc80ac796ed74e171a1facb6
-vendor/lib64/libqcc_sdk.so|93f206ad3bf42de1f133107a0a58aaab79f1479e
+vendor/lib64/libqcc_sdk.so|93f206ad3bf42de1f133107a0a58aaab79f1479e|df57427c1ddc1c4daa2711ee9fc3487fd61d411c
 vendor/lib64/vendor.qti.hardware.qccsyshal@1.1.so|86ca24f17f5912347b0a74290bbf4da4a885dad6
 vendor/lib64/vendor.qti.hardware.qccsyshal@1.2.so|77569e006ad5cbde9e7deb4a40f84c78e3b25db5
 

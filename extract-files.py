@@ -89,7 +89,12 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libsnapdragoncolor-manager.so',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
-    ('vendor/lib64/libcne.so', 'vendor/lib64/libqms_client.so', 'vendor/lib64/vendor.libdpmframework.so'): blob_fixup()
+    (
+        'vendor/lib64/libcne.so',
+        'vendor/lib64/libqcc_sdk.so',
+        'vendor/lib64/libqms_client.so',
+        'vendor/lib64/vendor.libdpmframework.so',
+    ): blob_fixup()
         .add_needed('libbinder_shim.so'),
     (
         'vendor/etc/qcril_database/upgrade/config/0010.0_config.sql',
