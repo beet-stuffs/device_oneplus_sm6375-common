@@ -356,6 +356,8 @@ PRODUCT_COPY_FILES += \
     vendor/qcom/opensource/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
 
 # VINTF
+# The 6.1 kernel has no entry at FCM level 7 and kernel level cannot be set in a T+ manifest
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/oplus/vintf/device_framework_matrix.xml \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
