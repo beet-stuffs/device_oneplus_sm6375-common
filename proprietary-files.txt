@@ -143,17 +143,20 @@ vendor/lib64/libsnapdragoncolor-manager.so|0fcaaafd56fb73d23f9bf5657713905a2ec07
 vendor/lib64/libsnapdragoncolor-qdcm.so|609ae07958ebe90f51e699249d281e5b049c0163
 vendor/lib64/libdigital-dimming.so|5afb125a7841b8492af882cc0897d83f65ba66ce
 
+# Display (SDM) - from CPH2573_16.0.10.601(EX01) (OnePlus 12, via TheMuppets waffle; matches the caf-sm8650 display HAL ABI)
+vendor/lib64/libdisplayskuutils.so|2f18838b123a5c2c41aff4f1d0f233fe8b974aac
+vendor/lib64/libqdcm-algo.so|f47bb1e572b138f080c830a6f75771fc2f5cec27
+vendor/lib64/libsdmextension.so|af4c3a862d76631dc53cb2f8024fb867f0c84f2f
+
 # Display (SDM) - from CPH2621_16.0.5.1301(EX01)
 vendor/etc/display/DPU660.xml|016988194b0f114d81988645e6b5d8417d0646ea
 vendor/etc/display/advanced_sf_offsets.xml|acee4f84887adfbbdca8398b24d217a13cee63ed
 vendor/lib64/libdisplayqos.so|e5134ca1d59520f7210a87a505aab75f4f3b0b90
-vendor/lib64/libdisplayskuutils.so|8913d061796540847c0ef09fc4e544c01db8c195
 vendor/lib64/libqseed3.so|c57659ce4da3e78e12e7ae03e4ce568ab8b10823
 vendor/lib64/librcmask.so|96914fca17c55081e62230d3b219c95786699417
 vendor/lib64/libsdm-color.so|8fe0261ad7267a2bf281ea4da93935aa0ec46971
 vendor/lib64/libsdm-colormgr-algo.so|d9fd391e6bce04279ecc33144dcb26f935626679
 vendor/lib64/libsdm-disp-vndapis.so|af61cd861e4ee342ae516fef3e0db41d2ec5bc54
-vendor/lib64/libsdmextension.so|ae3815ded484fe4b26536ad2fab4814a0ed83aeb
 vendor/lib64/libtinyxml2_1.so|4356c08c567241bb849bf8429ec8dc5f6ebb72b9
 vendor/lib64/libintervmipc.so|ba145144a349e348457d26b7e6d95ea10e1ba2bc
 vendor/lib64/libtestutils.so|6c2e52e3d9dd0224c6b32d88155024dc03f012b0
