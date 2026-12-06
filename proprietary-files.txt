@@ -1062,7 +1062,7 @@ vendor/lib64/vendor.qti.hardware.radio.qtiradioconfig-V4-ndk.so|0079e942d353b6a6
 odm/bin/hw/subsys_daemon|d37d3d419a8f27723bd1c609445fc4ad06fb70a8
 odm/bin/init.subsys.sh|f1e8dda9a8d9f115e7d176435c0282bbc9f166a0
 odm/etc/QtiFtmPublicKey.pem|90e1f19d369966fa7a81e14715a0190654a5b9de
-odm/etc/init/init.network.rc|73a0b283d8bf7e23b897d86e1049761039eaae2f
+odm/etc/init/init.network.rc|73a0b283d8bf7e23b897d86e1049761039eaae2f|4223aa8a2f54295d84fa1bb7efa58bf42783e510
 odm/etc/init/subsys_daemon.rc|507c64f091238b565d94d21cb3947489de6894f0
 odm/etc/plugin_config.xml|e9099ea5ccc61687000b945e494064985d4761c7
 odm/etc/vintf/manifest/device_manifest_subsys.xml|d7e869efa2a060fc9727b230a0f2ef3871aeb771
