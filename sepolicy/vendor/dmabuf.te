@@ -1,0 +1,32 @@
+# Qualcomm DMA-BUF heaps, for gralloc and the CPH2621 Adreno, codec and
+# FastRPC libraries. Names and rules follow the sm8650 vendor policy; the
+# legacy-um policy used on holi has no types for these heaps.
+type vendor_dmabuf_display_heap_device, dmabuf_heap_device_type, dev_type;
+type vendor_dmabuf_secure_cdsp_heap_device, dmabuf_heap_device_type, dev_type;
+type vendor_dmabuf_secure_pixel, dmabuf_heap_device_type, dev_type;
+type vendor_dmabuf_system_uncached_heap_device, dmabuf_heap_device_type, dev_type, mlstrustedobject;
+type vendor_dmabuf_system_heap_device, dmabuf_heap_device_type, dev_type, mlstrustedobject;
+
+allow {
+    mediacodec
+    hal_camera_default
+    hal_sensors_default
+    vendor_sensors
+    vendor_adsprpcd
+    vendor_audioadsprpcd
+    vendor_cdsprpcd
+} vendor_dmabuf_system_heap_device:chr_file r_file_perms;
+
+# Vendor apps only. AOSP bars coredomain, which includes normal apps, from
+# vendor heaps.
+allow { appdomain -isolated_app_all -coredomain } vendor_dmabuf_system_heap_device:chr_file r_file_perms;
+
+# Gralloc and composer, with vendor.gralloc.use_dma_buf_heaps=1
+allow hal_graphics_allocator_default vendor_dmabuf_system_heap_device:chr_file rw_file_perms;
+allow hal_graphics_allocator_default {
+    vendor_dmabuf_display_heap_device
+    vendor_dmabuf_secure_cdsp_heap_device
+    vendor_dmabuf_secure_pixel
+    vendor_dmabuf_system_uncached_heap_device
+}:chr_file r_file_perms;
+allow hal_graphics_composer_default vendor_dmabuf_system_heap_device:chr_file r_file_perms;
