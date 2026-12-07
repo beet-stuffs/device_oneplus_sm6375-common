@@ -935,9 +935,11 @@ odm/lib64/vendor.oplus.hardware.appradio@1.0.so|9a5bb9c190e9ef91fe4f7aa7d95da930
 odm/lib64/vendor.oplus.hardware.ims@1.0.so|e41e74bd5a50ef93be3272c2899c731b587feca0
 odm/lib64/vendor.oplus.hardware.radio@1.0.so|ec65159c069f19b9bf406979e68291b90d81fcfd
 system_ext/app/QtiTelephonyService/QtiTelephonyService.apk|ba9781a07ad4cc19985883699005dbcaaa65b42b
+system_ext/etc/init/qspa_system.rc|29f1d40483dce1a44efd9e895681a07233138fc2
 system_ext/etc/permissions/qcrilhook.xml|30397e293b2c40e6b7a1d11c2a615cdd05de625a
 system_ext/etc/permissions/qti_libpermissions.xml|593bcb72cce68ceb0a70f50bcae7d460114e7c62
 system_ext/etc/permissions/qti_permissions.xml|e6ff4572352b1a4f91b6b9d7cbb1cad9924410a0
+system_ext/etc/qspa/qspa_default.rc|e2e5b47222504e09b4dea7bd5b35c67dd114729a
 system_ext/framework/qcrilhook.jar|c9b34c138a9a47091ab6a8740d58e8294bba812c
 system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk|6659ac396444473379f1987fe9e9d45b587b813b
 vendor/bin/hw/qcrilNrd|d52cbff00892b27a80fcbcdbabb2906f8d4a075d
