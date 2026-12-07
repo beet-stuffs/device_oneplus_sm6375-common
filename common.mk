@@ -116,6 +116,7 @@ PRODUCT_PACKAGES += \
     init.qti.display_boot.sh \
     libgpu_tonemapper \
     vendor.qti.hardware.display.allocator-service \
+    vendor.qti.hardware.display.composer-service.rc \
     vendor.qti.hardware.memtrack-service
 
 PRODUCT_COPY_FILES += \
