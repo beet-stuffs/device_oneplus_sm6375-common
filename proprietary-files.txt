@@ -144,26 +144,26 @@ vendor/lib64/libsnapdragoncolor-qdcm.so|609ae07958ebe90f51e699249d281e5b049c0163
 vendor/lib64/libdigital-dimming.so|5afb125a7841b8492af882cc0897d83f65ba66ce
 
 # Display (composer stack) - from CPH2621_16.0.5.1301(EX01)
-# Prebuilt HWC, kept apart from the source-built one so the names cannot clash.
+# Prebuilt HWC. Plain module names, so these replace the source built ones.
 # libdrm stays the platform one: same install path, and it exports every symbol the stack imports.
-vendor/bin/hw/vendor.qti.hardware.display.composer-service;MODULE_SUFFIX=_vendor|f5d46c86842d5fe97912f2c75c630efeb541b9ba
+vendor/bin/hw/vendor.qti.hardware.display.composer-service|f5d46c86842d5fe97912f2c75c630efeb541b9ba
 vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml:vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service_vendor.xml|664322c3d7642c38cb64d29cb2c1d582b197a334
 vendor/etc/snapdragon_color_libs_config.xml|20be96679760b14cd63577a17f4a040e543254dd
-vendor/lib64/libcolor-default.so;MODULE_SUFFIX=_vendor|698f627431358c1aff7f6a2bdc093f7244bb330d
-vendor/lib64/libdisplayconfig.qti.so;MODULE_SUFFIX=_vendor|3a6182a075c8151c8cb47dd9731fdb6fc94a3878
-vendor/lib64/libdisplayskuutils.so;MODULE_SUFFIX=_vendor|8913d061796540847c0ef09fc4e544c01db8c195
-vendor/lib64/libdpp_manager.so;MODULE_SUFFIX=_vendor|89276d45fd6c352b6fb2ff90c8157bb2ac0555b8
-vendor/lib64/libhdr_stub.so;MODULE_SUFFIX=_vendor|7dc1d54dc6bf4421a655ab1990507e687b832dc0
-vendor/lib64/libhistogram.so;MODULE_SUFFIX=_vendor|7c1f4a1d0018043312b084eff8443939782ec00d
-vendor/lib64/libqdcm-algo.so;MODULE_SUFFIX=_vendor|11bad9edc99ebe0128d66cd4ecfc6125f4c6897d
-vendor/lib64/libqdcm-json-mode-parser.so;MODULE_SUFFIX=_vendor|11da99fe3ec6408de2b7cda6d07b9ba018a7e3d6
-vendor/lib64/libqdutils.so;MODULE_SUFFIX=_vendor|6915fbff480d0fa859f08c8a2deac1535687651f
-vendor/lib64/libsdedrm.so;MODULE_SUFFIX=_vendor|47b870f82de1e5b0bb6f5b774dbbffe297c64996
-vendor/lib64/libsdmcore.so;MODULE_SUFFIX=_vendor|15266d004fba96df3aa0b67532f1e8c0f7a7acf1
-vendor/lib64/libsdmdal.so;MODULE_SUFFIX=_vendor|1b89e456641a5380b9e6a6c4067cd179a3ae09f1
-vendor/lib64/libsdmextension.so;MODULE_SUFFIX=_vendor|ae3815ded484fe4b26536ad2fab4814a0ed83aeb
-vendor/lib64/libsdmutils.so;MODULE_SUFFIX=_vendor|fb35be1d24879af9b20768cf97003c20f1617c05
-vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk.so;MODULE_SUFFIX=_vendor|3b3a141a7aa16bf86a1df5a6bb0c6e844bddcc82
+vendor/lib64/libcolor-default.so|698f627431358c1aff7f6a2bdc093f7244bb330d
+vendor/lib64/libdisplayconfig.qti.so|3a6182a075c8151c8cb47dd9731fdb6fc94a3878
+vendor/lib64/libdisplayskuutils.so|8913d061796540847c0ef09fc4e544c01db8c195
+vendor/lib64/libdpp_manager.so|89276d45fd6c352b6fb2ff90c8157bb2ac0555b8
+vendor/lib64/libhdr_stub.so|7dc1d54dc6bf4421a655ab1990507e687b832dc0
+vendor/lib64/libhistogram.so|7c1f4a1d0018043312b084eff8443939782ec00d
+vendor/lib64/libqdcm-algo.so|11bad9edc99ebe0128d66cd4ecfc6125f4c6897d
+vendor/lib64/libqdcm-json-mode-parser.so|11da99fe3ec6408de2b7cda6d07b9ba018a7e3d6
+vendor/lib64/libqdutils.so|6915fbff480d0fa859f08c8a2deac1535687651f
+vendor/lib64/libsdedrm.so|47b870f82de1e5b0bb6f5b774dbbffe297c64996
+vendor/lib64/libsdmcore.so|15266d004fba96df3aa0b67532f1e8c0f7a7acf1
+vendor/lib64/libsdmdal.so|1b89e456641a5380b9e6a6c4067cd179a3ae09f1
+vendor/lib64/libsdmextension.so|ae3815ded484fe4b26536ad2fab4814a0ed83aeb
+vendor/lib64/libsdmutils.so|fb35be1d24879af9b20768cf97003c20f1617c05
+vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk.so|3b3a141a7aa16bf86a1df5a6bb0c6e844bddcc82
 
 # Display (SDM) - from CPH2621_16.0.5.1301(EX01)
 vendor/etc/display/DPU660.xml|016988194b0f114d81988645e6b5d8417d0646ea

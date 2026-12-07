@@ -44,22 +44,6 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.ImsRtpService-V1-ndk',
         'vendor.qti.hardware.dpmaidlservice-V1-ndk',
         'vendor.qti.hardware.dpmservice@1.0',
-        # stock composer stack, see the Display (composer stack) section
-        'libcolor-default',
-        'libdisplayconfig.qti',
-        'libdisplayskuutils',
-        'libdpp_manager',
-        'libhdr_stub',
-        'libhistogram',
-        'libqdcm-algo',
-        'libqdcm-json-mode-parser',
-        'libqdutils',
-        'libsdedrm',
-        'libsdmcore',
-        'libsdmdal',
-        'libsdmextension',
-        'libsdmutils',
-        'vendor.qti.hardware.display.composer3-V1-ndk',
     ): lib_fixup_vendor_suffix,
 }
 
