@@ -163,7 +163,7 @@ vendor/lib64/libsdmcore.so|15266d004fba96df3aa0b67532f1e8c0f7a7acf1
 vendor/lib64/libsdmdal.so|1b89e456641a5380b9e6a6c4067cd179a3ae09f1
 vendor/lib64/libsdmextension.so|ae3815ded484fe4b26536ad2fab4814a0ed83aeb
 vendor/lib64/libsdmutils.so|fb35be1d24879af9b20768cf97003c20f1617c05
-vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk.so|3b3a141a7aa16bf86a1df5a6bb0c6e844bddcc82
+vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk.so:vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk-stock.so;FIX_SONAME|3b3a141a7aa16bf86a1df5a6bb0c6e844bddcc82
 
 # Display (SDM) - from CPH2621_16.0.5.1301(EX01)
 vendor/etc/display/DPU660.xml|016988194b0f114d81988645e6b5d8417d0646ea
