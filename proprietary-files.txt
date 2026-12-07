@@ -987,6 +987,7 @@ vendor/etc/ssg/ta_config.json|a603b321ea1d383d46b0ea250a5ceecc19dfa2bb
 vendor/etc/ssg/tz_whitelist.json|ac15488a3aab5011284993a5931f5b0278345f53
 vendor/etc/telephony_packages.xml|74e46752734db56332d2dd79ee1a1d89cb5dd328
 vendor/etc/vintf/manifest/android.hardware.radio.config.xml|aa4c5db79ae6816ad9efb60a7b40d5202004efb9
+vendor/etc/vintf/manifest/android.hardware.secure_element.xml|c0e40e1445afa6b20b3d262ccb3213cdba3f762d
 vendor/etc/vintf/manifest/deviceinfo-saidl.xml|6c28929798adc1b679218c28714eb3f2f7f83409
 vendor/etc/vintf/manifest/vendor.qti.hardware.radio.qtiradioconfig.xml|e31790aaaa7e394b8282d98b61ffe30d9de046b9
 vendor/lib64/deviceInfoServiceModuleNr.so|dc5581b2a50822c3c716379437e922fc39522cac
