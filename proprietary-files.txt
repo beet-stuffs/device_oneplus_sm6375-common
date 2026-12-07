@@ -146,7 +146,8 @@ vendor/lib64/libdigital-dimming.so|5afb125a7841b8492af882cc0897d83f65ba66ce
 # Display (composer stack) - from CPH2621_16.0.5.1301(EX01)
 # Prebuilt HWC. Plain module names, so these replace the source built ones.
 # libdrm stays the platform one: same install path, and it exports every symbol the stack imports.
-vendor/bin/hw/vendor.qti.hardware.display.composer-service|f5d46c86842d5fe97912f2c75c630efeb541b9ba
+# DISABLE_DEPS: the source composer uses newer versions of the same aidl_interfaces
+vendor/bin/hw/vendor.qti.hardware.display.composer-service;DISABLE_DEPS|f5d46c86842d5fe97912f2c75c630efeb541b9ba
 vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml:vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service_vendor.xml|664322c3d7642c38cb64d29cb2c1d582b197a334
 vendor/etc/snapdragon_color_libs_config.xml|20be96679760b14cd63577a17f4a040e543254dd
 vendor/lib64/libcolor-default.so|698f627431358c1aff7f6a2bdc093f7244bb330d
