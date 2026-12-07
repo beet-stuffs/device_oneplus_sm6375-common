@@ -55,3 +55,7 @@ binder_call(vendor_embmssl_app, vendor_hal_embmssl_qti)
 binder_call(vendor_hal_embmssl_qti, vendor_embmssl_app)
 binder_call(radio, vendor_hal_embmssl_qti)
 binder_call(vendor_hal_embmssl_qti, radio)
+
+# sepolicy_vndr labels the IMS factory like the data factory, which only its
+# servers may register
+typeattribute vendor_ims_service vendor_hal_datafactory_qti_server;
