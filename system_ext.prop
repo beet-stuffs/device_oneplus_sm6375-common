@@ -21,6 +21,8 @@ persist.backup.ntpServer=0.pool.ntp.org
 persist.dbg.volte_avail_ovr=1
 persist.dbg.vt_avail_ovr=1
 persist.dbg.wfc_avail_ovr=1
+# The CPH2621 ims.apk is only installed when this is set
+persist.oplus.qspa.modem=enabled
 
 # Media
 media.settings.xml=/vendor/etc/media_profiles_vendor.xml
