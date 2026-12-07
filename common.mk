@@ -225,6 +225,7 @@ PRODUCT_PACKAGES += \
     OPlusFrameworksResCommon \
     OPlusSettingsResCommon \
     OPlusSystemUIResCommon \
+    SecureElementResTarget_Vendor \
     WifiResTarget
 
 # Partitions
