@@ -1,0 +1,8 @@
+type vendor_membuf_dev, dev_type;
+
+allow {
+    hal_graphics_allocator_default
+    hal_graphics_composer_default
+    mediacodec
+    vendor_hal_drm_widevine
+} vendor_membuf_dev:chr_file r_file_perms;

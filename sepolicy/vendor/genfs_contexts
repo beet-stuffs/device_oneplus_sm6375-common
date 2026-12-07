@@ -8,3 +8,12 @@ genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a88000.spi/sp
 genfscon sysfs /devices/platform/soc/6000000.remoteproc-mss/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/a400000.remoteproc-adsp/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/b000000.remoteproc-cdsp/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-06/1c40000.qcom,spmi:qcom,pmk8350@0:rtc@6100/rtc/rtc0/alarmtimer.1.auto/wakeup u:object_r:sysfs_wakeup:s0
+
+# rq_affinity, set by the post boot script
+genfscon sysfs /devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/rq_affinity u:object_r:vendor_sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:1/block/sdb/queue/rq_affinity u:object_r:vendor_sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:2/block/sdc/queue/rq_affinity u:object_r:vendor_sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:3/block/sdd/queue/rq_affinity u:object_r:vendor_sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:4/block/sde/queue/rq_affinity u:object_r:vendor_sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:5/block/sdf/queue/rq_affinity u:object_r:vendor_sysfs_mmc_host:s0

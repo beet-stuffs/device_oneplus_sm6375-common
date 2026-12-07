@@ -59,3 +59,6 @@ binder_call(vendor_hal_embmssl_qti, radio)
 # sepolicy_vndr labels the IMS factory like the data factory, which only its
 # servers may register
 typeattribute vendor_ims_service vendor_hal_datafactory_qti_server;
+
+vndbinder_use(vendor_cnd)
+hal_client_domain(vendor_cnd, hal_wifi_supplicant)

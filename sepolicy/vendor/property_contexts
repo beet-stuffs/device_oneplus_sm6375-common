@@ -1,0 +1,3 @@
+vendor.mm.target.enable.qcom_parser    u:object_r:vendor_video_prop:s0
+vendor.oplus.wifi.                     u:object_r:vendor_oplus_wifi_prop:s0
+vendor.vold.serialno                   u:object_r:vendor_oplus_wifi_prop:s0

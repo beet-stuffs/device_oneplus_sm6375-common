@@ -1,0 +1,2 @@
+# xtra-daemon keeps retrying vndbinder; stock does not grant it either
+dontaudit vendor_location vndbinder_device:chr_file rw_file_perms;
